@@ -1,0 +1,2 @@
+ALTER TABLE "graph_snapshots" ADD COLUMN "is_autosave" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "graph_snapshots_one_autosave_per_project" ON "graph_snapshots" USING btree ("project_id") WHERE "graph_snapshots"."is_autosave";

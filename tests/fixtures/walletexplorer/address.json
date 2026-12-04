@@ -1,0 +1,43 @@
+{
+ "found": true,
+ "label": "Bitstamp.net",
+ "address": "3NhWGcJipDfDEPYHxbcpEXJRLiYC9RANmL",
+ "wallet_id": "00000e7158503ed8",
+ "txs_count": 7,
+ "txs": [
+  {
+   "txid": "216a089339887aad156305fd2d1373a5377c733f5eec3ceeaa8776487b2e96a8",
+   "amount_sent": 0,
+   "amount_received": 1.19570589,
+   "block_height": 974669,
+   "block_pos": 1024,
+   "time": 1793882988,
+   "balance": 1.19570589,
+   "used_as_input": false,
+   "used_as_output": true
+  },
+  {
+   "txid": "446af6ac580523b92f181d45b62b02160926de5706565b6f64bc62651033af10",
+   "amount_sent": 11.229,
+   "amount_received": 0,
+   "block_height": 507721,
+   "block_pos": 1773,
+   "time": 1517809920,
+   "balance": 0,
+   "used_as_input": true,
+   "used_as_output": false
+  },
+  {
+   "txid": "eb5fe341ef1488cd2e5cb9dda8756777ced304f35dd40c95624a575a16e7b6f7",
+   "amount_sent": 0,
+   "amount_received": 11.229,
+   "block_height": 507645,
+   "block_pos": 1808,
+   "time": 1517775570,
+   "balance": 11.229,
+   "used_as_input": false,
+   "used_as_output": true
+  }
+ ],
+ "updated_to_block": 978661
+}

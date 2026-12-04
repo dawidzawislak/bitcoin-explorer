@@ -1,0 +1,11 @@
+{"data":{"c1b5f4a1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3":{
+  "transaction":{"block_id":978600,"id":1,"hash":"c1b5f4a1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3","time":"2025-12-02 18:26:40","size":300,"fee":1000,"input_count":2,"output_count":2,"is_coinbase":false},
+  "inputs":[
+    {"block_id":573346,"transaction_id":0,"index":0,"transaction_hash":"0b2f8a3f7fe7c5c5e4f8b1a6f1d6a3bbb5c3a6ef7c0c1b0a9e8d7c6b5a4f3e2d","date":"2019-04-26","time":"2019-04-26 16:40:56","value":100000,"value_usd":0,"recipient":"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4","type":"witness_v0_keyhash","is_from_coinbase":false,"is_spendable":null,"is_spent":true,"spending_block_id":978600,"spending_transaction_hash":"c1b5f4a1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3","spending_index":0},
+    {"block_id":570000,"transaction_id":0,"index":3,"transaction_hash":"9c0e6d0f5f9b5c8e0f3e7a1d2c4b6a8e0f1d3c5b7a9e1f3d5c7b9a1e3f5d7c9b","date":"2019-04-01","time":"2019-04-01 00:00:00","value":50000,"value_usd":0,"recipient":"3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy","type":"scripthash","is_from_coinbase":false,"is_spendable":null,"is_spent":true,"spending_block_id":978600,"spending_transaction_hash":"c1b5f4a1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3","spending_index":1}
+  ],
+  "outputs":[
+    {"block_id":978600,"index":0,"transaction_hash":"c1b5f4a1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3","value":120000,"recipient":"bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0","type":"witness_v1_taproot","is_spent":false,"spending_transaction_hash":null,"spending_index":null},
+    {"block_id":978600,"index":1,"transaction_hash":"c1b5f4a1e0d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3","value":29000,"recipient":"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4","type":"witness_v0_keyhash","is_spent":true,"spending_transaction_hash":"d00d","spending_index":0}
+  ]}},
+ "context":{"code":200,"state":978700}}

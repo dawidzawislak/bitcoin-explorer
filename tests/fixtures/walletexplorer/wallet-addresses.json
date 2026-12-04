@@ -1,0 +1,7 @@
+{"found":true,"label":"Bitstamp.net","wallet_id":"00000e7158503ed8","addresses_count":478474,
+ "addresses":[
+  {"address":"3NhWGcJipDfDEPYHxbcpEXJRLiYC9RANmL","balance":1.19570589,"incoming_txs":4,"last_used_in_block":974669,"is_standard":true},
+  {"address":"1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa","balance":6.0e-6,"incoming_txs":1,"last_used_in_block":970000,"is_standard":true},
+  {"address":"nonstandard-script","balance":0,"incoming_txs":1,"last_used_in_block":1,"is_standard":false}
+ ],
+ "updated_to_block":978661}
