@@ -50,6 +50,13 @@ test.describe("investigation workspace (mock data)", () => {
     await page.getByRole("button", { name: "Address only" }).click();
     await expect(page.getByTestId("tx-node")).toHaveCount(0);
     await expect(page.getByTestId("address-node")).toHaveCount(4);
+    const projectedPaths = page.locator(".react-flow__edge-path");
+    await expect(projectedPaths).not.toHaveCount(0);
+    expect(
+      await projectedPaths.evaluateAll((paths) =>
+        paths.every((path) => !(path.getAttribute("style") ?? "").includes("stroke-dasharray")),
+      ),
+    ).toBe(true);
   });
 
   test("context menu removes a node", async ({ page }) => {

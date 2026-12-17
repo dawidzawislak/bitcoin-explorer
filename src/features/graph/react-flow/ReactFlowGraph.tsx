@@ -47,7 +47,7 @@ function toFlowEdges(graph: RenderGraph): Edge[] {
       label: e.valueSats === null ? "value unknown" : btc(e.valueSats),
       labelStyle: { fill: "#cbd5e1", fontSize: 10 },
       labelBgStyle: { fill: "#0f172a", fillOpacity: 0.85 },
-      style: { stroke: color, strokeWidth: e.selected || e.highlighted ? 2.5 : 1.4, strokeDasharray: e.kind === "projected" ? "6 4" : undefined },
+      style: { stroke: color, strokeWidth: e.selected || e.highlighted ? 2.5 : 1.4 },
       markerEnd: { type: MarkerType.ArrowClosed, color },
       markerStart: e.bidirectional ? { type: MarkerType.ArrowClosed, color } : undefined,
     };
