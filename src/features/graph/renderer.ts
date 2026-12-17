@@ -1,4 +1,5 @@
 import type { RenderGraph } from "./render-model";
+import type { GraphExportResult, GraphImageFormat } from "../export/graph-image";
 
 /**
  * Contract between the investigation UI and a graph rendering engine.
@@ -16,4 +17,5 @@ export interface GraphRendererProps {
   fitViewToken: number;
   /** Fit the viewport to these nodes; a new `nonce` triggers it again. */
   focusNodes?: { ids: string[]; nonce: number } | null;
+  onExportGraphReady?(exporter: (format: GraphImageFormat) => Promise<GraphExportResult>): void;
 }

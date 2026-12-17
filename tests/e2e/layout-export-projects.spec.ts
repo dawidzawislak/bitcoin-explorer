@@ -72,6 +72,28 @@ test("export investigation JSON and re-import it", async ({ page }, info) => {
   await expect(node(page, A.SUSPECT_1)).toBeVisible();
 });
 
+test("export the current graph as PNG, PDF, and SVG", async ({ page }, info) => {
+  await add(page, A.VICTIM_1);
+  await exploreOut(page, A.VICTIM_1);
+  await expect(page.getByTestId("tx-node")).toHaveCount(1);
+
+  for (const [menuName, extension] of [
+    ["Graph as PNG", "png"],
+    ["Graph as PDF", "pdf"],
+    ["Graph as SVG", "svg"],
+  ] as const) {
+    await page.getByTestId("export-menu").click();
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("menuitem", { name: menuName }).click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(new RegExp(`^bfe-graph-.*\\.${extension}$`));
+    const path = info.outputPath(`graph.${extension}`);
+    await download.saveAs(path);
+    expect(readFileSync(path).byteLength).toBeGreaterThan(100);
+  }
+});
+
 test("CSV export of transaction inputs/outputs", async ({ page }, info) => {
   await add(page, A.VICTIM_1);
   await exploreOut(page, A.VICTIM_1);

@@ -108,7 +108,13 @@ function NodeMenu({ menu, onClose, openDialog }: { menu: MenuState; onClose(): v
   );
 }
 
-export function GraphCanvas({ search }: { search: string }) {
+export function GraphCanvas({
+  search,
+  onExportGraphReady,
+}: {
+  search: string;
+  onExportGraphReady?: import("@/features/graph/renderer").GraphRendererProps["onExportGraphReady"];
+}) {
   const addresses = useInvestigation((s) => s.addresses);
   const graphAddresses = useInvestigation((s) => s.graphAddresses);
   const transactions = useInvestigation((s) => s.transactions);
@@ -203,6 +209,7 @@ export function GraphCanvas({ search }: { search: string }) {
         graph={graph}
         fitViewToken={graph.nodes.length /* re-fit when nodes are added/removed */}
         focusNodes={viewportFocus}
+        onExportGraphReady={onExportGraphReady}
         onNodeClick={(id) => {
           const ref = nodeIdToRef(id);
           s().select(ref.kind === "address" ? { kind: "address", id: ref.id } : { kind: "tx", id: ref.id }, ref.kind === "address" ? "address" : "transaction");
