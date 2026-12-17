@@ -16,7 +16,9 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "infra:up": "docker compose up -d --wait",
-    "infra:down": "docker compose down"
+    "infra:down": "docker compose down",
+    "infra:podman:up": "podman compose up -d --wait",
+    "infra:podman:down": "podman compose down"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
