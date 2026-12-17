@@ -435,6 +435,34 @@ Etykiety dostawcy (np. z WalletExplorer) też można **zweryfikować** (z podani
 
 ![Menu eksportu](<./assets/export.png>)
 
+**Eksport całego grafu**
+
+W górnym pasku kliknij **Export**, a następnie wybierz jeden z formatów grafu:
+
+![Menu eksportu grafu](<./assets/export_graph_file.png>)
+
+* **Graph as SVG** — zalecany format dla wąskich i wysokich grafów. SVG jest formatem wektorowym:
+  linie połączeń i tekst węzłów pozostają ostre przy każdym przybliżeniu i rozmiarze wydruku.
+  Eksport SVG nie dodaje ciemnego tła planszy.
+* **Graph as PNG** — format rastrowy do publikacji i udostępniania. Najdłuższy bok grafu jest
+  ograniczony do 2400 pikseli, aby plik był praktyczny.
+* **Graph as PDF** — format rastrowy dopasowany do strony A4. Jest wygodny do wydruku i przesłania
+  jako dokument, ale przy bardzo dużym lub wąskim grafie szczegóły mogą być mniej czytelne niż w SVG.
+* **Graph as JPEG** — format rastrowy z ciemnym tłem. Najdłuższy bok jest ograniczony do
+  2400 pikseli.
+
+Eksport obejmuje cały graf, a nie tylko fragment widoczny na ekranie. Przygotowywanie obrazu
+tymczasowo dopasowuje widok do granic wszystkich węzłów, a po zakończeniu eksportu przywraca
+dotychczasowe przybliżenie i położenie planszy.
+
+**Dla wąskich grafów najlepszą rozdzielczość zapewnia SVG.** PNG i PDF mogą nie zachować najlepszej
+czytelności dla grafów o dużej wysokości lub małej szerokości, ponieważ są ograniczone rozdzielczością
+rastrową. Jeśli potrzebujesz obrazu do wstawienia do raportu lub prezentacji, najpierw użyj SVG.
+
+![Przykład grafu wyeksportowanego do SVG](<./assets/export_graph_sample.svg>)
+
+**Eksport danych i import**
+
 * **Export → Investigation (JSON, re-importable)** — kompletne dochodzenie (graf, pozycje węzłów, transakcje, klastry, etykiety, historia eksploracji i śledzeń) w jednym pliku. Można go przesłać współpracownikowi.
 * **Import** — wczytuje taki plik (**zastępuje** bieżący graf).
 * **Eksport CSV** (do Excela): **Addresses**, **Transactions**, **Inputs & outputs** oraz **Trace paths** (aktywne po wykonaniu śledzenia).
