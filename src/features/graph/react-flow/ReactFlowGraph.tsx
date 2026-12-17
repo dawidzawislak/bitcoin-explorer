@@ -5,6 +5,7 @@ import {
   Background,
   Controls,
   type Edge,
+  getViewportForBounds,
   MarkerType,
   MiniMap,
   type NodeChangeset,
@@ -13,6 +14,7 @@ import {
   useReactFlow,
 } from "@xyflow/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { captureGraphElement, type GraphImageFormat, type GraphExportResult } from "../../export/graph-image";
 import { btc } from "@/lib/format";
 import type { GraphRendererProps } from "../renderer";
 import type { RenderGraph } from "../render-model";
@@ -52,11 +54,11 @@ function toFlowEdges(graph: RenderGraph): Edge[] {
   });
 }
 
-function Inner({ graph, onNodeClick, onNodeContextMenu, onEdgeClick, onPaneClick, onNodesMoved, fitViewToken, focusNodes }: GraphRendererProps) {
+function Inner({ graph, onNodeClick, onNodeContextMenu, onEdgeClick, onPaneClick, onNodesMoved, fitViewToken, focusNodes, onExportGraphReady }: GraphRendererProps) {
   const [nodes, setNodes] = useState<FlowNode[]>(() => toFlowNodes(graph));
   const [syncedGraph, setSyncedGraph] = useState(graph);
   const edges = useMemo(() => toFlowEdges(graph), [graph]);
-  const { fitView } = useReactFlow();
+  const { fitView, getNodes, getNodesBounds, getViewport, setViewport } = useReactFlow();
 
   // The render graph is the source of truth; local node state only buffers drag interactions.
   // Re-sync during render when a new graph arrives (avoids an extra effect-driven render).
@@ -74,6 +76,38 @@ function Inner({ graph, onNodeClick, onNodeContextMenu, onEdgeClick, onPaneClick
     const id = requestAnimationFrame(() => void fitView({ nodes: focusNodes.ids.map((n) => ({ id: n })), padding: 0.3, duration: 400, maxZoom: 1.1 }));
     return () => cancelAnimationFrame(id);
   }, [focusNodes, fitView]);
+
+  useEffect(() => {
+    if (!onExportGraphReady) return;
+    const exporter = async (format: GraphImageFormat): Promise<GraphExportResult> => {
+      const graphNodes = getNodes();
+      if (graphNodes.length === 0) throw new Error("The graph has no nodes to export");
+
+      const element = document.querySelector<HTMLElement>('[data-testid="graph-canvas"] .react-flow');
+      if (!element) throw new Error("The graph is not ready to export");
+
+      const originalViewport = getViewport();
+      const bounds = getNodesBounds(graphNodes);
+      const exportViewport = getViewportForBounds(
+        bounds,
+        element.clientWidth,
+        element.clientHeight,
+        0.1,
+        2,
+        80,
+      );
+
+      try {
+        await setViewport(exportViewport);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        return await captureGraphElement(format, element);
+      } finally {
+        await setViewport(originalViewport);
+      }
+    };
+
+    onExportGraphReady(exporter);
+  }, [getNodes, getNodesBounds, getViewport, onExportGraphReady, setViewport]);
 
   const onNodesChange = useCallback((changes: NodeChangeset<FlowNode>) => setNodes((ns) => changes.applyTo(ns)), []);
 
