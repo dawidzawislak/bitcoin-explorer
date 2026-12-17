@@ -49,17 +49,25 @@ export class RedisCache implements Cache {
   ) {}
 
   async get<T>(key: string): Promise<T | undefined> {
-    const raw = await this.redis.get(this.prefix + key);
-    return raw === null ? undefined : decodeTagged<T>(raw);
+    try {
+      const raw = await this.redis.get(this.prefix + key);
+      return raw === null ? undefined : decodeTagged<T>(raw);
+    } catch {
+      return undefined;
+    }
   }
 
   async set<T>(key: string, value: T, ttlSeconds: number): Promise<void> {
     if (ttlSeconds <= 0) return;
-    await this.redis.set(this.prefix + key, encodeTagged(value), "EX", Math.ceil(ttlSeconds));
+    try {
+      await this.redis.set(this.prefix + key, encodeTagged(value), "EX", Math.ceil(ttlSeconds));
+    } catch {
+      // Redis is optional; cache writes must not fail provider requests.
+    }
   }
 
   async delete(key: string): Promise<void> {
-    await this.redis.del(this.prefix + key);
+    await this.redis.del(this.prefix + key).catch(() => undefined);
   }
 }
 
