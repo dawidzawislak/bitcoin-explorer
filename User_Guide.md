@@ -41,6 +41,10 @@
    Potem **zamknij i otwórz ponownie** okno terminala.
 3. **Docker Desktop** — ze strony [docker.com](https://www.docker.com/products/docker-desktop/). Uruchamia bazę danych (PostgreSQL) i pamięć podręczną (Redis), dzięki którym działają projekty, migawki i zapamiętywanie etykiet.
 
+   W środowisku macOS/Linux można zamiast Docker Desktop używać **Podman Desktop** albo samo Podman:
+   `podman machine start` uruchamia maszynę wirtualną, a `podman compose up -d --wait`
+   uruchamia PostgreSQL i Redis z pliku `compose.yaml`.
+
 > **Sprawdzenie:** `node -v` oraz `pnpm -v` powinny wypisać numery wersji.
 >
 > **Windows — błąd „pnpm.ps1 cannot be loaded… is not digitally signed”:** zamiast `pnpm` wpisuj `pnpm.cmd` (np. `pnpm.cmd dev`) albo użyj Wiersza poleceń (cmd) / Git Bash. Możesz też jednorazowo zezwolić na lokalne skrypty: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
@@ -86,16 +90,25 @@ pnpm infra:up      # uruchamia PostgreSQL i Redis
 pnpm db:migrate    # tworzy tabele (tylko za pierwszym razem)
 ```
 
+Użytkownicy Podman uruchamiają usługi bezpośrednio przez Podman:
+
+```bash
+podman machine start
+pnpm infra:podman:up
+pnpm db:migrate
+```
+
 ---
 
 ## 2. Uruchamianie i wyłączanie
 
 **Za każdym razem:**
 
-1. Uruchom **Docker Desktop**.
+1. Uruchom **Docker Desktop**, albo dla Podman wykonaj `podman machine start`.
 2. W terminalu, w folderze projektu:
    ```bash
-   pnpm infra:up
+   pnpm infra:up       # Docker
+   # lub: pnpm infra:podman:up  # Podman
    pnpm dev
    ```
 3. Gdy w terminalu pojawi się `Ready` i adres `http://localhost:3000`, otwórz ten adres w przeglądarce. **Nie zamykaj okna terminala** — w nim działa aplikacja.
@@ -508,8 +521,8 @@ Na zrzucie widać typowe sytuacje: **Tokenview** ma błąd `unauthorized: HTTP 4
 | --- | --- |
 | **`pnpm.ps1 cannot be loaded… not digitally signed`** (Windows) | używaj `pnpm.cmd …` albo ustaw `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` (patrz [1.1](#11-potrzebne-programy)) |
 | **Terminal nie rozpoznaje `pnpm`** | zamknij i otwórz terminal; jeśli dalej nie działa — `npm install -g pnpm` |
-| **`Internal server error (500)` lub `MaxRetriesPerRequestError`** przy ładowaniu strony | baza / Redis nie działa — uruchom Docker Desktop i `pnpm infra:up` |
-| **`failed to connect to the docker API`** przy `pnpm infra:up` | Docker Desktop nie jest uruchomiony — włącz go i poczekaj, aż wystartuje |
+| **`Internal server error (500)` lub `MaxRetriesPerRequestError`** przy ładowaniu strony | baza / Redis nie działa — dla Docker: uruchom Docker Desktop i `pnpm infra:up`; dla Podman: `podman machine start` i `pnpm infra:podman:up` |
+| **`failed to connect to the container API`** przy uruchamianiu usług | Docker Desktop lub maszyna Podman nie jest uruchomiona — włącz odpowiednią usługę i poczekaj, aż wystartuje |
 | **`persistence_disabled`** przy tworzeniu projektu | brak `DATABASE_URL` w `.env.local` lub nie wykonano `pnpm db:migrate`; pracę możesz zawsze zapisać przez **Export → Investigation (JSON)** |
 | **`Another next dev server is already running`** | aplikacja już działa — wejdź na `http://localhost:3000` albo zamknij stary proces poleceniem `taskkill /PID <numer z komunikatu> /F` |
 | **Tokenview pokazuje błąd `unauthorized: HTTP 401`** w zakładce *Providers* | klucz API jest nieprawidłowy lub wygasł; aplikacja działa dalej na Esplorze — popraw klucz albo ustaw `TOKENVIEW_ENABLED=false` |
