@@ -11,7 +11,11 @@ export function getRedis(): Redis | null {
     client = null;
     return client;
   }
-  client = new Redis(url, { maxRetriesPerRequest: 2, lazyConnect: false, enableOfflineQueue: true });
+  client = new Redis(url, {
+    maxRetriesPerRequest: 1,
+    lazyConnect: true,
+    enableOfflineQueue: false,
+  });
   client.on("error", (err) => console.error("[redis]", err.message));
   return client;
 }

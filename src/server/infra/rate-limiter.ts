@@ -63,21 +63,27 @@ return {allowed, retry}
 `;
 
 export class RedisRateLimiter implements RateLimiter {
+  private readonly memoryFallback = new MemoryRateLimiter();
+
   constructor(
     private readonly redis: Redis,
     private readonly prefix = "bfe:rl:",
   ) {}
 
   async tryAcquire(key: string, rule: RateLimitRule): Promise<RateLimitDecision> {
-    const [allowed, retry] = (await this.redis.eval(
-      TOKEN_BUCKET_LUA,
-      1,
-      this.prefix + key,
-      rule.ratePerSecond,
-      rule.burst,
-      Date.now(),
-    )) as [number, number];
-    return { allowed: allowed === 1, retryAfterMs: retry };
+    try {
+      const [allowed, retry] = (await this.redis.eval(
+        TOKEN_BUCKET_LUA,
+        1,
+        this.prefix + key,
+        rule.ratePerSecond,
+        rule.burst,
+        Date.now(),
+      )) as [number, number];
+      return { allowed: allowed === 1, retryAfterMs: retry };
+    } catch {
+      return this.memoryFallback.tryAcquire(key, rule);
+    }
   }
 }
 
